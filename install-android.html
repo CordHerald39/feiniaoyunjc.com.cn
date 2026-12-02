@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Android 安装指南 - 飞鸟云机场 | Clash Meta for Android 配置步骤</title>
+  <meta name="description" content="安卓手机上使用飞鸟云机场：安装 APK、从 URL 导入 Clash 订阅、授权 VPN 服务并按应用分流。">
+  <meta name="keywords" content="飞鸟云安卓教程,Clash Meta安卓,安卓机场配置,APK安装,VPN授权,分应用代理">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="飞鸟云机场">
+  <meta name="theme-color" content="#060814">
+  <link rel="canonical" href="https://feiniaoyunjc.com.cn/install-android.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://feiniaoyunjc.com.cn/install-android.html">
+  <link rel="alternate" hreflang="x-default" href="https://feiniaoyunjc.com.cn/install-android.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="飞鸟云机场">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Android 安装指南 - 飞鸟云机场 | Clash Meta for Android 配置步骤">
+  <meta property="og:description" content="安卓手机上使用飞鸟云机场：安装 APK、从 URL 导入 Clash 订阅、授权 VPN 服务并按应用分流。">
+  <meta property="og:url" content="https://feiniaoyunjc.com.cn/install-android.html">
+  <meta property="og:image" content="https://feiniaoyunjc.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Android 安装指南 - 飞鸟云机场 | Clash Meta for Android 配置步骤">
+  <meta name="twitter:description" content="安卓手机上使用飞鸟云机场：安装 APK、从 URL 导入 Clash 订阅、授权 VPN 服务并按应用分流。">
+  <meta name="twitter:image" content="https://feiniaoyunjc.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-640.webp 640w, /assets/img/hero-1024.webp 1024w" imagesizes="(max-width: 1000px) 92vw, 520px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://feiniaoyunjc.com.cn/#org",
+      "name": "飞鸟云机场",
+      "alternateName": [
+        "FeiNiao Cloud",
+        "飞鸟云",
+        "飞鸟云机场订阅"
+      ],
+      "url": "https://feiniaoyunjc.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://feiniaoyunjc.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "飞鸟云机场提供三网 IEPL/IPLC 中继的 Clash 订阅服务，覆盖 30+ 地区 90+ 节点，¥12/月起。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@feiniaoyunjc.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://feiniaoyunjc.com.cn/#website",
+      "url": "https://feiniaoyunjc.com.cn/",
+      "name": "飞鸟云机场",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://feiniaoyunjc.com.cn/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://feiniaoyunjc.com.cn/#faq-install-android",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "提示「VPN 被系统禁用」怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "多数是另一个 VPN 类应用正在运行，先关闭再启动；也可能需要重启手机让系统重新注册 VPN 服务。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "锁屏后自动断开？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "关闭该应用的电池优化，并在电池与性能设置里允许后台运行；部分系统还需在最近任务里锁定应用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能用多个订阅吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以，Clash Meta for Android 支持多个配置并按需切换，订阅链接同样可以在设置里配置自动更新间隔。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://feiniaoyunjc.com.cn//index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "下载客户端",
+          "item": "https://feiniaoyunjc.com.cn//download.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Android 安装指南 - 飞鸟云机场 | Clash Meta for Android 配置步骤",
+          "item": "https://feiniaoyunjc.com.cn/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>Clash 机场推荐</strong>：飞鸟云中继线路 0.5 倍率，新用户注册即领试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/index.html">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-label="飞鸟云机场 Logo">
+            <defs>
+              <linearGradient id="fnw" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="55%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 33c-1.6-8.6-7.4-13.9-17-15.4 2.2-2.9 5.4-4.4 9.4-4.4 4.9 0 9 2.4 12.4 6.6C32.2 15.6 36.3 13.2 41.2 13.2c4 0 2.6 1.5 4.8 4.4-9.6 1.5-15.4 6.8-17 15.4h-5z" fill="url(#fnw)" opacity=".28"/>
+            <path d="M24 15.2c-4.6 0-8.6 2.6-10.4 6.6 6.1.6 10.4 4 13 9.6 2.6-5.6 6.9-9 13-9.6-1.8-4-5.8-6.6-10.4-6.6-1.8 0-3.4.3-2.6 1.2" fill="none" stroke="url(#fnw)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="38" r="2.2" fill="#22d3ee"/>
+          </svg>
+        </span>
+        <span>飞鸟云机场<span class="brand-sub">FeiNiao · 飞鸟云专线</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="/index.html">首页</a></li>
+          <li><a href="/features.html">功能特性</a></li>
+          <li><a href="/nodes.html">线路节点</a></li>
+          <li><a href="/pricing.html">套餐价格</a></li>
+          <li><a href="/download.html" aria-current="page">下载客户端</a></li>
+          <li><a href="/guide.html">使用教程</a></li>
+          <li><a href="/faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="/index.html">首页</a></li><li><a href="/download.html">下载客户端</a></li><li aria-current="page">Android 安装指南</li></ol></div>
+    </nav>
+  <main id="main">
+    <section class="section page-head">
+      <div class="container">
+        <span class="eyebrow">安装指南</span>
+        <h1>Android 安装指南：Clash Meta for Android</h1>
+        <p class="lede">安卓手机上使用飞鸟云机场：安装 APK、从 URL 导入 Clash 订阅、授权 VPN 服务并按应用分流。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <ol class="steps" style="max-width:860px;margin:0 auto;">
+
+          <li><h3>下载 Clash Meta for Android</h3><p>在官方发布页下载最新 <code>arm64-v8a</code> APK（绝大多数手机适用）。</p></li>
+          <li><h3>允许安装未知来源应用</h3><p>安装时系统会要求授权「安装未知应用」，仅对该 APK 授权即可。</p></li>
+          <li><h3>导入订阅</h3><p>打开应用 →「配置」→「新建配置」→「从 URL 导入」→ 粘贴飞鸟云 Clash 订阅链接。</p></li>
+          <li><h3>启动 VPN 服务</h3><p>返回首页点击「启动」，首次会弹系统 VPN 授权对话框，选择允许。</p></li>
+          <li><h3>按需设置分应用代理</h3><p>在「设置 → 分应用代理」里选择只代理需要的应用，减少耗电与流量。</p></li>
+        
+        </ol>
+      </div>
+    </section>
+
+      <aside class="ad-rail" aria-label="推广信息">
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/ad-banner-sm.webp 1x, /assets/img/ad-banner-sm@2x.webp 2x">
+            <img src="/assets/img/ad-banner-sm.png" alt="飞鸟云机场推广" width="280" height="70" loading="lazy" decoding="async">
+          </picture>
+          <span class="rail-text">
+            <strong>飞鸟云 · 晚高峰不排队</strong>
+            <span>IEPL 中继 + 原生 IP，流媒体与联机一条订阅全搞定</span>
+          </span>
+        </a>
+      </aside>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">注意事项</span>
+          <h2>本平台常见问题与建议</h2>
+        </div>
+        <div class="prose" style="margin:0 auto">
+
+          <ul>
+            <li><b>省电设置：</b>在系统电池优化里把客户端设为「不限制后台」，否则锁屏后代理容易被系统杀掉。</li>
+            <li><b>国产系统：</b>MIUI / HyperOS / ColorOS 需要额外允许「自启动」与「后台弹出界面」，否则每次切换应用都会断开。</li>
+            <li><b>分应用代理：</b>把银行、支付类应用排除在代理之外更稳定，也避免触发风控。</li>
+            <li><b>不要安装来路不明的「机场专用 APK」：</b>只从官方发布页下载，避免被植入二次打包版本。</li>
+          </ul>
+        
+        </div>
+      </div>
+    </section>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/ad-square.webp">
+            <img src="/assets/img/ad-square.png" alt="飞鸟云机场套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">¥12/月起 · 500GB 高速流量</p>
+          <p>飞鸟云机场三网 IEPL 中继，Clash / v2rayN / Shadowrocket 一键订阅。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">常见问题</span>
+          <h2>本平台答疑</h2>
+        </div>
+        <div class="faq">
+        <details>
+          <summary>提示「VPN 被系统禁用」怎么办？</summary>
+          <div class="faq-body"><p>多数是另一个 VPN 类应用正在运行，先关闭再启动；也可能需要重启手机让系统重新注册 VPN 服务。</p></div>
+        </details>
+        <details>
+          <summary>锁屏后自动断开？</summary>
+          <div class="faq-body"><p>关闭该应用的电池优化，并在电池与性能设置里允许后台运行；部分系统还需在最近任务里锁定应用。</p></div>
+        </details>
+        <details>
+          <summary>能用多个订阅吗？</summary>
+          <div class="faq-body"><p>可以，Clash Meta for Android 支持多个配置并按需切换，订阅链接同样可以在设置里配置自动更新间隔。</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>现在注册，先白嫖再决定</h2>
+          <p>注册即送试用流量，全套 IEPL 中继线路开放。不需要绑卡，随时可以取消。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+            <a class="btn btn-ghost" href="/pricing.html">查看套餐价格</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="rel-title">继续了解</h2>
+        <ul class="rel-links"><li><a href="/download.html">客户端下载指引</a></li><li><a href="/guide.html">订阅导入完整教程</a></li><li><a href="/router.html">路由器全局接管</a></li><li><a href="/troubleshooting.html">常见故障排查</a></li><li><a href="/pricing.html">套餐价格</a></li><li><a href="/faq.html">全部常见问题</a></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="/index.html">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+                <path d="M24 15.2c-4.6 0-8.6 2.6-10.4 6.6 6.1.6 10.4 4 13 9.6 2.6-5.6 6.9-9 13-9.6-1.8-4-5.8-6.6-10.4-6.6" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="38" r="2.2" fill="#22d3ee"/>
+              </svg>
+            </span>
+            <span>飞鸟云机场<span class="brand-sub">FeiNiao · 飞鸟云专线</span></span>
+          </a>
+          <p>三网 IEPL / IPLC 中继的订阅制网络加速机场，覆盖 30+ 地区 90+ 节点，为流媒体、联机与跨境办公提供稳定的 Clash 订阅。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="/features.html">功能特性</a></li>
+            <li><a href="/nodes.html">线路节点</a></li>
+            <li><a href="/pricing.html">套餐价格</a></li>
+            <li><a href="/download.html">下载客户端</a></li>
+            <li><a href="/compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="/guide.html">使用教程</a></li>
+            <li><a href="/faq.html">常见问题</a></li>
+            <li><a href="/troubleshooting.html">故障排查</a></li>
+            <li><a href="/install-windows.html">Windows 安装</a></li>
+            <li><a href="/router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系我们</a></li>
+            <li><a href="/blog/index.html">技术博客</a></li>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">服务条款</a></li>
+            <li><a href="/refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 飞鸟云机场 · feiniaoyunjc.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/ad-corner.webp">
+          <img src="/assets/img/ad-corner.png" alt="飞鸟云机场免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">飞鸟云机场免费试用</p>
+        <p class="corner-desc">注册即送流量 · 无需绑卡</p>
+      </a>
+    </aside>
+    <aside class="sticky-ad" id="sticky-ad" hidden aria-label="推广位">
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <img src="/assets/img/ad-corner.png" alt="飞鸟云机场免费试用" width="44" height="44" loading="lazy" decoding="async">
+        <span class="sa-text">
+          <strong>飞鸟云 · 注册领试用流量</strong>
+          <span>IEPL 中继 · Clash 一键导入</span>
+        </span>
+      </a>
+      <a class="sa-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+      <button class="sa-close" type="button" aria-label="关闭推广位">×</button>
+    </aside>
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/ad-popup.webp 760w, /assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="/assets/img/ad-popup.png" srcset="/assets/img/ad-popup.png 760w, /assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="/assets/img/ad-popup.png" data-remote="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420" referrerpolicy="no-referrer">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+  <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+    <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="/assets/js/ad.js" defer></script>
+</body>
+</html>

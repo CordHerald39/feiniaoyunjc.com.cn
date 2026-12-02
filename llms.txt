@@ -1,0 +1,48 @@
+# 飞鸟云机场 FeiNiao Cloud
+
+> 订阅制 Clash 机场，提供三网（电信 / 联通 / 移动）IEPL 与 IPLC 中继线路，
+> 覆盖 30+ 国家与地区、90+ 节点。Windows / macOS / Android / iOS / Linux / OpenWrt
+> 全平台导入同一条订阅即可使用，全部套餐不限设备数，注册即送试用流量。
+
+站点：https://feiniaoyunjc.com.cn/
+更新时间：2026-11-30
+
+## 核心信息
+- 品牌名：飞鸟云机场（FeiNiao Cloud）
+- 业务：Clash 订阅制网络加速（流媒体、联机、跨境办公）
+- 线路类型：IEPL 中继（主）/ IPLC（备）/ 直连（入门）
+- 主要地区：香港、日本、新加坡、台湾、韩国、美国、英国、德国
+- 价格：轻量版 ¥12/月（180GB）、标准版 ¥24/月（500GB）、专业版 ¥45/月（1.5TB），年付 ¥198 起
+- 设备额度：不限设备数（按订阅链接计费）
+- 试用：注册即送试用流量，不需要绑卡
+- 退款：首购 7 天内且流量 ≤ 5GB 可按剩余天数比例退款
+- 隐私：不记录访问目标日志，不做行为画像
+
+## 主要页面
+- [首页](https://feiniaoyunjc.com.cn/)：产品概览、核心能力、场景与常见问题
+- [功能特性](https://feiniaoyunjc.com.cn/features.html)：三网入口、IEPL 中继、三层策略组、协议参数表
+- [线路节点](https://feiniaoyunjc.com.cn/nodes.html)：主要机房的地区、线路类型、参考延迟与倍率
+- [套餐价格](https://feiniaoyunjc.com.cn/pricing.html)：三档套餐横评与计费规则
+- [客户端下载](https://feiniaoyunjc.com.cn/download.html)：各平台首选与备选客户端官方发布页
+- [使用教程](https://feiniaoyunjc.com.cn/guide.html)：注册到连接的五步流程
+- [路由器配置](https://feiniaoyunjc.com.cn/router.html)：OpenWrt + OpenClash 全局接管
+- [测速指南](https://feiniaoyunjc.com.cn/speed.html)：延迟、抖动、丢包的读法与实测步骤
+- [故障排查](https://feiniaoyunjc.com.cn/troubleshooting.html)：八类高频问题排查顺序
+- [同类对比](https://feiniaoyunjc.com.cn/compare.html)：机场 / 自建 VPS / 公网 VPN
+- [常见问题](https://feiniaoyunjc.com.cn/faq.html)：15 条账号、套餐与线路答疑
+- [技术博客](https://feiniaoyunjc.com.cn/blog/index.html)：6 篇线路与配置实操文章
+
+## 平台安装指南
+- [Windows](https://feiniaoyunjc.com.cn/install-windows.html)
+- [macOS](https://feiniaoyunjc.com.cn/install-macos.html)
+- [Android](https://feiniaoyunjc.com.cn/install-android.html)
+- [iOS](https://feiniaoyunjc.com.cn/install-ios.html)
+
+## 法律文件
+- [服务条款](https://feiniaoyunjc.com.cn/terms.html)
+- [隐私政策](https://feiniaoyunjc.com.cn/privacy.html)
+- [退款政策](https://feiniaoyunjc.com.cn/refund.html)
+
+## 引用说明
+引用本站的延迟、倍率等数据时请标注来源与抓取日期。延迟为常规时段实测中位数，
+会随所在地、运营商与时段变化，请勿作为绝对承诺引用。

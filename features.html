@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>功能特性 - 飞鸟云机场 | 三网 IEPL 中继 · 分层策略组 · 全平台订阅</title>
+  <meta name="description" content="飞鸟云机场功能特性：三网独立入口、IEPL/IPLC 中继、地区/用途/兜底三层策略组、故障自动摘除、OpenWrt 路由器全局接入，附主力线路协议、延迟与倍率参数表。">
+  <meta name="keywords" content="飞鸟云机场功能,Clash策略组,IEPL中继,机场分流规则,Shadowsocks 2022,Trojan节点,Vless Reality,机场协议">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="飞鸟云机场">
+  <meta name="theme-color" content="#060814">
+  <link rel="canonical" href="https://feiniaoyunjc.com.cn/features.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://feiniaoyunjc.com.cn/features.html">
+  <link rel="alternate" hreflang="x-default" href="https://feiniaoyunjc.com.cn/features.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="飞鸟云机场">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="功能特性 - 飞鸟云机场 | 三网 IEPL 中继 · 分层策略组 · 全平台订阅">
+  <meta property="og:description" content="飞鸟云机场功能特性：三网独立入口、IEPL/IPLC 中继、地区/用途/兜底三层策略组、故障自动摘除、OpenWrt 路由器全局接入，附主力线路协议、延迟与倍率参数表。">
+  <meta property="og:url" content="https://feiniaoyunjc.com.cn/features.html">
+  <meta property="og:image" content="https://feiniaoyunjc.com.cn/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="功能特性 - 飞鸟云机场 | 三网 IEPL 中继 · 分层策略组 · 全平台订阅">
+  <meta name="twitter:description" content="飞鸟云机场功能特性：三网独立入口、IEPL/IPLC 中继、地区/用途/兜底三层策略组、故障自动摘除、OpenWrt 路由器全局接入，附主力线路协议、延迟与倍率参数表。">
+  <meta name="twitter:image" content="https://feiniaoyunjc.com.cn/assets/img/og-cover.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-640.webp 640w, /assets/img/hero-1024.webp 1024w" imagesizes="(max-width: 1000px) 92vw, 520px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://feiniaoyunjc.com.cn/#org",
+      "name": "飞鸟云机场",
+      "alternateName": [
+        "FeiNiao Cloud",
+        "飞鸟云",
+        "飞鸟云机场订阅"
+      ],
+      "url": "https://feiniaoyunjc.com.cn/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://feiniaoyunjc.com.cn/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "飞鸟云机场提供三网 IEPL/IPLC 中继的 Clash 订阅服务，覆盖 30+ 地区 90+ 节点，¥12/月起。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "support@feiniaoyunjc.com.cn",
+        "availableLanguage": [
+          "zh-CN",
+          "en"
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://feiniaoyunjc.com.cn/#website",
+      "url": "https://feiniaoyunjc.com.cn/",
+      "name": "飞鸟云机场",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://feiniaoyunjc.com.cn/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://feiniaoyunjc.com.cn/#faq-features",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "飞鸟云的分流规则是怎么组织的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按需求拆成三组：地区组（香港 / 日本 / 新加坡 / 美国 / 台湾 / 韩国 / 欧洲）、用途组（流媒体 / AI 服务 / 游戏 / 广告拦截）、兜底组（自动选择 / 故障转移）。客户端里只需要在用途组上点一下鼠标，日常不需要再改配置。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "中继组和直连组应该选哪个？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "默认优先中继组：延迟略高 10ms 左右，但晚高峰稳定，丢包率低。直连组在非高峰时段更快，适合临时下大文件。客户端「自动选择」策略组会按实测延迟在中继组内部排序。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "订阅链接会失效吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只要账号有效，订阅链接长期有效。订阅服务器做了多线解析与每日巡检，节点变动会在 10 分钟内同步。如果客户端显示订阅为空，先点「更新订阅」，再检查系统时间是否准确（TLS 握手依赖时间）。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么有些节点倍率不是 1？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IEPL / IPLC 中继的带宽成本高于直连，因此中继组标 1.2x-3x 倍率，部分入门组标 0.5x 降低成本压力。套餐按流量计费，倍率只影响流量消耗，不影响速度上限。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持 UDP 和 P2P 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持 UDP 转发（联机、语音、部分游戏协议），P2P 在部分节点受限，大流量下载建议使用直连组并在非高峰时段进行。严格遵守服务条款里的使用规范。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://feiniaoyunjc.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "功能特性",
+          "item": "https://feiniaoyunjc.com.cn/features.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <a class="topstrip" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+    <span class="strip-badge">广告</span>
+    <strong>Clash 机场推荐</strong>：飞鸟云中继线路 0.5 倍率，新用户注册即领试用
+    <span class="strip-arrow">→</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="/index.html">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" role="img" aria-label="飞鸟云机场 Logo">
+            <defs>
+              <linearGradient id="fnw" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="55%" stop-color="#818cf8"/>
+                <stop offset="100%" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 33c-1.6-8.6-7.4-13.9-17-15.4 2.2-2.9 5.4-4.4 9.4-4.4 4.9 0 9 2.4 12.4 6.6C32.2 15.6 36.3 13.2 41.2 13.2c4 0 2.6 1.5 4.8 4.4-9.6 1.5-15.4 6.8-17 15.4h-5z" fill="url(#fnw)" opacity=".28"/>
+            <path d="M24 15.2c-4.6 0-8.6 2.6-10.4 6.6 6.1.6 10.4 4 13 9.6 2.6-5.6 6.9-9 13-9.6-1.8-4-5.8-6.6-10.4-6.6-1.8 0-3.4.3-2.6 1.2" fill="none" stroke="url(#fnw)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="38" r="2.2" fill="#22d3ee"/>
+          </svg>
+        </span>
+        <span>飞鸟云机场<span class="brand-sub">FeiNiao · 飞鸟云专线</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <ul class="nav-links" id="nav-links">
+          <li><a href="/index.html">首页</a></li>
+          <li><a href="/features.html" aria-current="page">功能特性</a></li>
+          <li><a href="/nodes.html">线路节点</a></li>
+          <li><a href="/pricing.html">套餐价格</a></li>
+          <li><a href="/download.html">下载客户端</a></li>
+          <li><a href="/guide.html">使用教程</a></li>
+          <li><a href="/faq.html">常见问题</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+      </div>
+    </div>
+  </header>
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <div class="container"><ol><li><a href="/index.html">首页</a></li><li aria-current="page">功能特性</li></ol></div>
+    </nav>
+  <main id="main">
+    <section class="section page-head">
+      <div class="container">
+        <span class="eyebrow">功能特性</span>
+        <h1>飞鸟云机场功能特性总览</h1>
+        <p class="lede">线路、分流、订阅、多端支持四件事，决定了一个机场是「能用」还是「好用」。下面按可验证的维度拆开讲清楚。</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🌐</span>
+            <h3>三网入口</h3>
+            <p>电信 163 / 联通 CUII / 移动 CMI 各有一条独立入口，按你的宽带运营商就近接入。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">⚡</span>
+            <h3>IEPL 中继</h3>
+            <p>跨境流量走运营商级物理专线，晚高峰不与公网争抢带宽，延迟波动小。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🧩</span>
+            <h3>策略组分层</h3>
+            <p>地区组 / 用途组 / 兜底组三层结构，改规则不用翻几百行 YAML。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🔁</span>
+            <h3>故障自动摘除</h3>
+            <p>连续探测失败的节点会从自动选择组中临时移除，恢复后自动回归。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">📶</span>
+            <h3>路由器全局</h3>
+            <p>OpenWrt 用透明代理接管整屋设备，电视盒子、游戏机也能一起走线路。</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">🔒</span>
+            <h3>最小化日志</h3>
+            <p>只记录计费必需的流量与到期时间，不保留访问目标记录。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">技术参数</span>
+          <h2>线路与协议技术参数</h2>
+          <p>下表为主力线路的参数中位数，实测值会随所在地、运营商与时段变化。</p>
+        </div>
+
+      <div class="table-wrap">
+        <table><caption>飞鸟云机场主力线路参数（2026-11 常规时段实测中位数）</caption><thead><tr><th scope="col">线路组</th><th scope="col">接入方式</th><th scope="col">协议</th><th scope="col">参考延迟</th><th scope="col">倍率</th><th scope="col">推荐用途</th></tr></thead><tbody><tr><th scope="row">香港 IEPL-01</th><td>电信 / 联通 / 移动入口</td><td>Shadowsocks 2022 / Trojan</td><td>12-35ms</td><td>1.0x</td><td>日常网页、办公</td></tr><tr><th scope="row">香港 IPLC-02</th><td>联通 CUII 入口</td><td>VLESS + REALITY</td><td>15-40ms</td><td>1.2x</td><td>会议、长连接</td></tr><tr><th scope="row">日本 IEPL-03</th><td>移动 CMI 入口</td><td>Shadowsocks 2022</td><td>35-60ms</td><td>1.0x</td><td>联机、AI 服务</td></tr><tr><th scope="row">新加坡 IPLC-04</th><td>电信入口</td><td>Trojan</td><td>55-90ms</td><td>1.2x</td><td>东南亚流媒体</td></tr><tr><th scope="row">美国 IPLC-05</th><td>三网入口</td><td>VLESS + REALITY</td><td>130-190ms</td><td>1.5x</td><td>美区账号、流媒体</td></tr><tr><th scope="row">台湾 直连-06</th><td>电信 / 移动入口</td><td>Shadowsocks 2022</td><td>30-70ms</td><td>0.5x</td><td>临时下载</td></tr><tr><th scope="row">欧洲 直连-07</th><td>联通入口</td><td>Trojan</td><td>180-240ms</td><td>1.0x</td><td>欧洲站点访问</td></tr></tbody></table>
+      </div>
+        <p class="note"><b>怎么看这张表：</b>倍率越高，同样流量消耗越多；延迟是参考值，实际以客户端测速为准。
+        中继组比直连组稳定，直连组在非高峰更快，二者不冲突，可以在策略组里随时切换。</p>
+      </div>
+    </section>
+
+      <aside class="ad-slot" aria-label="推广信息">
+        <div class="ad-slot-head"><span class="ad-label">广告</span><span>赞助商内容</span></div>
+        <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/ad-square.webp">
+            <img src="/assets/img/ad-square.png" alt="飞鸟云机场套餐推广" width="600" height="600" loading="lazy" decoding="async">
+          </picture>
+          <p class="ad-slot-title">¥24/月 · 500GB · 中继优先</p>
+          <p>标准版 500GB 高速流量，中继组默认优先，Clash 订阅一键导入。</p>
+          <span class="ad-cta">立即了解 →</span>
+        </a>
+      </aside>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">分流规则</span>
+          <h2>三层策略组，改配置不用读 YAML</h2>
+        </div>
+        <ol class="steps" style="max-width:860px;margin:0 auto;">
+          <li>
+            <h3>地区组</h3>
+            <p>HK / JP / SG / US / TW / KR / EU 七个地区组，组内按延迟自动排序，也可以手动锁定某个节点。</p>
+          </li>
+          <li>
+            <h3>用途组</h3>
+            <p>Streaming（流媒体）、AI（对话与生成类服务）、Game（联机）、AdBlock（拦截）四个用途组，
+            已经在规则里绑好常用域名列表。</p>
+          </li>
+          <li>
+            <h3>兜底组</h3>
+            <p>Auto（自动选择）与 Fallback（故障转移）负责没有命中任何规则时的流量，日常保持默认即可。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">常见问题</span>
+          <h2>功能与线路答疑</h2>
+        </div>
+        <div class="faq">
+        <details>
+          <summary>飞鸟云的分流规则是怎么组织的？</summary>
+          <div class="faq-body"><p>按需求拆成三组：地区组（香港 / 日本 / 新加坡 / 美国 / 台湾 / 韩国 / 欧洲）、用途组（流媒体 / AI 服务 / 游戏 / 广告拦截）、兜底组（自动选择 / 故障转移）。客户端里只需要在用途组上点一下鼠标，日常不需要再改配置。</p></div>
+        </details>
+        <details>
+          <summary>中继组和直连组应该选哪个？</summary>
+          <div class="faq-body"><p>默认优先中继组：延迟略高 10ms 左右，但晚高峰稳定，丢包率低。直连组在非高峰时段更快，适合临时下大文件。客户端「自动选择」策略组会按实测延迟在中继组内部排序。</p></div>
+        </details>
+        <details>
+          <summary>订阅链接会失效吗？</summary>
+          <div class="faq-body"><p>只要账号有效，订阅链接长期有效。订阅服务器做了多线解析与每日巡检，节点变动会在 10 分钟内同步。如果客户端显示订阅为空，先点「更新订阅」，再检查系统时间是否准确（TLS 握手依赖时间）。</p></div>
+        </details>
+        <details>
+          <summary>为什么有些节点倍率不是 1？</summary>
+          <div class="faq-body"><p>IEPL / IPLC 中继的带宽成本高于直连，因此中继组标 1.2x-3x 倍率，部分入门组标 0.5x 降低成本压力。套餐按流量计费，倍率只影响流量消耗，不影响速度上限。</p></div>
+        </details>
+        <details>
+          <summary>支持 UDP 和 P2P 吗？</summary>
+          <div class="faq-body"><p>支持 UDP 转发（联机、语音、部分游戏协议），P2P 在部分节点受限，大流量下载建议使用直连组并在非高峰时段进行。严格遵守服务条款里的使用规范。</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>先试用再下单，不用赌运气</h2>
+          <p>注册即送试用流量，中继组全部开放，满意再购买套餐。</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+            <a class="btn btn-ghost" href="/pricing.html">查看套餐价格</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="rel-title">继续了解</h2>
+        <ul class="rel-links"><li><a href="/nodes.html">全球线路节点列表</a></li><li><a href="/pricing.html">套餐价格与倍率说明</a></li><li><a href="/speed.html">延迟抖动丢包怎么看</a></li><li><a href="/troubleshooting.html">线路异常的排查顺序</a></li><li><a href="/compare.html">机场 / VPS / 公网 VPN 区别</a></li><li><a href="/router.html">路由器全局接入</a></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="/index.html">
+            <span class="brand-logo" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true">
+                <path d="M24 15.2c-4.6 0-8.6 2.6-10.4 6.6 6.1.6 10.4 4 13 9.6 2.6-5.6 6.9-9 13-9.6-1.8-4-5.8-6.6-10.4-6.6" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="24" cy="38" r="2.2" fill="#22d3ee"/>
+              </svg>
+            </span>
+            <span>飞鸟云机场<span class="brand-sub">FeiNiao · 飞鸟云专线</span></span>
+          </a>
+          <p>三网 IEPL / IPLC 中继的订阅制网络加速机场，覆盖 30+ 地区 90+ 节点，为流媒体、联机与跨境办公提供稳定的 Clash 订阅。</p>
+        </div>
+        <nav class="footer-col" aria-label="产品">
+          <p class="footer-col-title">产品</p>
+          <ul>
+            <li><a href="/features.html">功能特性</a></li>
+            <li><a href="/nodes.html">线路节点</a></li>
+            <li><a href="/pricing.html">套餐价格</a></li>
+            <li><a href="/download.html">下载客户端</a></li>
+            <li><a href="/compare.html">同类对比</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="支持">
+          <p class="footer-col-title">支持</p>
+          <ul>
+            <li><a href="/guide.html">使用教程</a></li>
+            <li><a href="/faq.html">常见问题</a></li>
+            <li><a href="/troubleshooting.html">故障排查</a></li>
+            <li><a href="/install-windows.html">Windows 安装</a></li>
+            <li><a href="/router.html">路由器配置</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="关于">
+          <p class="footer-col-title">关于</p>
+          <ul>
+            <li><a href="/about.html">关于我们</a></li>
+            <li><a href="/contact.html">联系我们</a></li>
+            <li><a href="/blog/index.html">技术博客</a></li>
+            <li><a href="/privacy.html">隐私政策</a></li>
+            <li><a href="/terms.html">服务条款</a></li>
+            <li><a href="/refund.html">退款政策</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 飞鸟云机场 · feiniaoyunjc.com.cn　保留所有权利</p>
+        <p>本站广告位均标注来源，广告内容由第三方提供</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="回到页面顶部">↑</button>
+    <aside class="corner-ad" id="corner-ad" hidden aria-label="推广位">
+      <button class="corner-close" type="button" aria-label="关闭推广位">×</button>
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <picture>
+          <source type="image/webp" srcset="/assets/img/ad-corner.webp">
+          <img src="/assets/img/ad-corner.png" alt="飞鸟云机场免费试用" width="320" height="320" loading="lazy" decoding="async">
+        </picture>
+        <p class="corner-title">飞鸟云机场免费试用</p>
+        <p class="corner-desc">注册即送流量 · 无需绑卡</p>
+      </a>
+    </aside>
+    <aside class="sticky-ad" id="sticky-ad" hidden aria-label="推广位">
+      <a href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <img src="/assets/img/ad-corner.png" alt="飞鸟云机场免费试用" width="44" height="44" loading="lazy" decoding="async">
+        <span class="sa-text">
+          <strong>飞鸟云 · 注册领试用流量</strong>
+          <span>IEPL 中继 · Clash 一键导入</span>
+        </span>
+      </a>
+      <a class="sa-cta" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">立即领取</a>
+      <button class="sa-close" type="button" aria-label="关闭推广位">×</button>
+    </aside>
+    <div class="ad-mask" id="ad-popup" hidden aria-hidden="true">
+      <div class="popup-content" role="document" aria-label="推广信息">
+        <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+        <span class="popup-ad-label">广告</span>
+        <div class="popup-stack">
+          <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+            <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+            <picture>
+              <source type="image/webp" srcset="/assets/img/ad-popup.webp 760w, /assets/img/ad-popup@2x.webp 1520w" sizes="(max-width: 560px) 92vw, 368px">
+              <img class="popup-image" src="/assets/img/ad-popup.png" srcset="/assets/img/ad-popup.png 760w, /assets/img/ad-popup@2x.png 1520w" sizes="(max-width: 560px) 92vw, 368px" data-fallback="/assets/img/ad-popup.png" data-remote="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告" loading="lazy" decoding="async" width="760" height="420" referrerpolicy="no-referrer">
+            </picture>
+          </a>
+          <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+        </div>
+      </div>
+    </div>
+  <noscript><style>.ad-mask{display:flex!important;opacity:1} .ad-mask[hidden]{display:flex}</style>
+    <style>#ad-popup .popup-content{transform:none}</style></noscript>
+
+  <script src="/assets/js/ad.js" defer></script>
+</body>
+</html>
